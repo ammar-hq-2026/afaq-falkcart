@@ -1,1 +1,8 @@
-<header><a href="/">الرئيسية</a></header>
+<header>
+  <a href="/">الرئيسية</a>
+  <nav>
+    {% for item in menus.main_menu %}
+      <a href="{{ item.url }}">{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</header>
