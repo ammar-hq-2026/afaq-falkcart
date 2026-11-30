@@ -1,1 +1,8 @@
-<footer><p>آفاق التقنية</p></footer>
+<footer>
+  <p>آفاق التقنية</p>
+  <nav>
+    {% for item in menus.footer_menu %}
+      <a href="{{ item.url }}">{{ item.title }}</a>
+    {% endfor %}
+  </nav>
+</footer>
