@@ -9,5 +9,15 @@
         "ar": "قالب متجر إلكتروني مخصص لمنصة فلك كارت",
         "en": "Custom theme for Falak Cart"
     },
-    "features": []
+    "features": [
+        "component-photos-slider",
+        "component-testimonials",
+        "component-store-features",
+        "component-fixed-products",
+        "component-featured-products",
+        "filters",
+        "unite-cards-height",
+        "component-products-slider",
+        "component-square-photos"
+    ]
 }
