@@ -1,12 +1,13 @@
 {
-  "name": {
-    "ar": "آفاق التقنية",
-    "en": "Afaq FalkCart Theme"
-  },
-  "slug": "afaq-falkcart",
-  "version": "1.0.0",
-  "description": {
-    "ar": "قالب متجر إلكتروني مخصص لمنصة فلك كارت",
-    "en": "Custom theme for Falak Cart"
-  }
+    "name": {
+        "ar": "آفاق التقنية",
+        "en": "Afaq FalkCart Theme"
+    },
+    "slug": "afaq-falkcart",
+    "version": "1.0.0",
+    "description": {
+        "ar": "قالب متجر إلكتروني مخصص لمنصة فلك كارت",
+        "en": "Custom theme for Falak Cart"
+    },
+    "features": []
 }
