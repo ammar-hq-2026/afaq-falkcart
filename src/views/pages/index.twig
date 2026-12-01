@@ -472,7 +472,226 @@ body.pv #reviewsSec{display:none}
 <div id="toast" role="status"></div>
 
 <script id="imgs">
-const LOGO={full:'',icon:''},IMGS={};document.addEventListener('DOMContentLoaded',()=>{if(heroT)heroT.textContent='آفاق التقنية | حلول برمجية متكاملة';if(heroP)heroP.textContent='تطوير مواقع الويب، تطبيقات الجوال، المتاجر الإلكترونية، ووكلاء الذكاء الاصطناعي.';if(pgrid)pgrid.innerHTML='<div class="card"><div class="cb"><h3>تطوير موقع إلكتروني احترافي</h3><p>تصميم سريع ومتجاوب مع تحسين محركات البحث.</p><div class="price">يبدأ من 1,490 ر.س</div></div></div><div class="card"><div class="cb"><h3>تطوير تطبيق جوال</h3><p>تطبيق حديث بواجهة سلسة وإشعارات فورية.</p><div class="price">يبدأ من 4,500 ر.س</div></div></div>';if(kgrid)kgrid.innerHTML='<div class="card pk"><div class="cb"><h3>باقة الانطلاقة</h3><p>مثالية للشركات الناشئة والأفراد.</p><div class="price big">1,490 ر.س</div></div></div><div class="card pk hot"><div class="cb"><h3>باقة النمو التجاري</h3><p>للتوسع وزيادة المبيعات.</p><div class="price big">2,490 ر.س</div></div></div>';if(plist)plist.innerHTML='<p>• موقع إلكتروني: يبدأ من 1,490 ر.س</p><p>• متجر إلكتروني: يبدأ من 1,990 ر.س</p><p>• وكيل ذكاء اصطناعي: يبدأ من 2,200 ر.س</p>';if(mgrid)mgrid.innerHTML='<div class="model"><h3>1. تحليل المتطلبات</h3><p>تحديد النطاق والمدة والميزانية بوضوح.</p></div><div class="model"><h3>2. التنفيذ والاختبار</h3><p>بناء سريع واختبار شامل قبل التسليم.</p></div>';if(wgrid)wgrid.innerHTML='<div class="card"><div class="cb"><h3>منصة خدمات أعمال</h3><p>نموذج عرض خدمات رقمية متكامل.</p></div></div>';if(faq)faq.innerHTML='<details><summary>كيف يتم تحديد السعر النهائي؟</summary><p>يبدأ من الحد الأدنى المعلن ويُحدد حسب متطلبات المشروع.</p></details>';});
+const LOGO={full:'',icon:''},IMGS={};
+(()=>{
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const toast=m=>{const t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('on');clearTimeout(toast._tm);toast._tm=setTimeout(()=>t.classList.remove('on'),2400)};
+  const cart=[];const updCnt=()=>{const c=$('#cnt');if(!c)return;const n=cart.reduce((a,b)=>a+b.q,0);c.textContent=n;c.style.display=n?'flex':'none'};
+  const addCart=(title,price)=>{const f=cart.find(x=>x.title===title);if(f)f.q++;else cart.push({title,price,q:1});updCnt();toast('تمت الإضافة إلى السلة: '+title)};
+
+  // الشعار والهوية
+  const li=$('#logoImg'),ln=$('#logoName');
+  if(li){if(LOGO.icon){li.src=LOGO.icon;li.style.display='';}else{li.style.display='none';}}
+  if(ln)ln.textContent='آفاق التقنية';
+
+  // الهيرو والشارات
+  if($('#heroT'))$('#heroT').textContent='حلول برمجية وتقنية متكاملة للأعمال';
+  if($('#heroP'))$('#heroP').textContent='نطوّر مواقع الويب، تطبيقات الجوال، المتاجر الإلكترونية، ووكلاء الذكاء الاصطناعي بمعايير هندسية عالية.';
+  if($('#badges'))$('#badges').innerHTML=['تسليم سريع وموثوق','دعم فني متواصل','كود نظيف وقابل للتوسع','تجربة مستخدم متجاوبة'].map(b=>`<span class="badge">${b}</span>`).join('');
+
+  // العجلة النصية المتحركة (Hero Wheel)
+  if($('#wTop'))$('#wTop').textContent='SYS // 2026';
+  if($('#wNum'))$('#wNum').textContent='01 - 05';
+  if($('#wBrand'))$('#wBrand').textContent='AFAK TECH';
+  if($('#wLead'))$('#wLead').textContent='نصمّم ونبني';
+  const wlist=$('#wlist');
+  if(wlist){
+    const words=['مواقع ويب احترافية','تطبيقات جوال ذكية','متاجر إلكترونية','وكلاء ذكاء اصطناعي','أنظمة وأتمتة'];
+    wlist.innerHTML=words.map((w,i)=>`<span data-i="${i}">${w}</span>`).join('');
+    const spans=$$('#wlist span');let idx=0;
+    const drawWheel=()=>{
+      spans.forEach((sp,i)=>{
+        let d=i-idx;const half=Math.floor(spans.length/2);
+        if(d>half)d-=spans.length;if(d<-half)d+=spans.length;
+        sp.style.transform=`translateY(${d*54}px) scale(${d===0?1.06:.86})`;
+        sp.style.opacity=Math.abs(d)>2?0:(d===0?1:Math.max(.18,.55-Math.abs(d)*.16));
+        sp.classList.toggle('on',d===0);
+      });
+    };
+    drawWheel();
+    if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      setInterval(()=>{idx=(idx+1)%spans.length;drawWheel();},2100);
+    }
+  }
+
+  // شريط التحرك المتحرك (Marquee) وأزرار الإيقاف والسرعة
+  const track=$('#track'),marq=$('#marq');
+  if(track){
+    const items=['تطوير مواقع الويب من 1,490 ر.س','بناء المتاجر الإلكترونية من 1,990 ر.س','وكلاء الذكاء الاصطناعي والأتمتة من 2,200 ر.س','تطبيقات الجوال iOS & Android من 4,500 ر.س','باقة الانطلاقة 1,490 ر.س','باقة النمو التجاري 2,490 ر.س'];
+    const line=items.map(t=>`<span class="msent">${t}</span>`).join('');
+    track.innerHTML=line+line;
+  }
+  const mPause=$('#mPause'),mSpeed=$('#mSpeed');let fast=false;
+  if(mPause&&marq)mPause.onclick=()=>{marq.classList.toggle('paused');mPause.textContent=marq.classList.contains('paused')?'تشغيل':'إيقاف';};
+  if(mSpeed&&marq)mSpeed.onclick=()=>{fast=!fast;marq.style.setProperty('--sp',fast?'14s':'30s');mSpeed.textContent=fast?'السرعة: سريعة':'السرعة';};
+
+  // بطاقة الثقة
+  if($('#trustT'))$('#trustT').textContent='شراكة تقنية واضحة من الفكرة إلى الإطلاق';
+  if($('#trustP'))$('#trustP').textContent='نطاق عمل محدد، تسعير شفاف، ودعم فني مستمر بعد التسليم لضمان استقرار مشروعك.';
+
+  // المنتجات والخدمات
+  const prods=[
+    {t:'مواقع إلكترونية',n:'تطوير موقع إلكتروني احترافي',d:'تصميم متجاوب وسريع مع تحسين محركات البحث ولوحة إدارة سهلة.',p:'يبدأ من 1,490 ر.س',v:1490,bg:'linear-gradient(135deg,#0b2239,#0e9aa7)'},
+    {t:'متاجر إلكترونية',n:'بناء متجر إلكتروني متكامل',d:'تجربة شراء سلسة مع ربط بوابات الدفع وشركات الشحن وإدارة المخزون.',p:'يبدأ من 1,990 ر.س',v:1990,bg:'linear-gradient(135deg,#0c3b36,#17b890)'},
+    {t:'الذكاء الاصطناعي',n:'وكيل ذكاء اصطناعي وأتمتة',d:'مساعد ذكي للرد على العملاء وأتمتة المهام وربطه مع قنوات التواصل.',p:'يبدأ من 2,200 ر.س',v:2200,bg:'linear-gradient(135deg,#2b1d0e,#ff8a3d)'},
+    {t:'تطبيقات الجوال',n:'تطوير تطبيق جوال (iOS & Android)',d:'تطبيق حديث بواجهة سلسة وإشعارات فورية وأداء عالٍ.',p:'يبدأ من 4,500 ر.س',v:4500,bg:'linear-gradient(135deg,#181c4b,#4c5fd5)'}
+  ];
+  if($('#pgrid'))$('#pgrid').innerHTML=prods.map((x,i)=>`<div class="card"><div style="background:${x.bg};color:#fff;padding:22px 16px;text-align:center;font-weight:700">${x.t}</div><div class="cb"><span class="tag">${x.t}</span><h3>${x.n}</h3><p class="clamp">${x.d}</p><div class="price">${x.p}</div><div class="row"><button class="btn" data-add="${i}">أضف للسلة</button><button class="btn alt bd" data-askp="${i}">استفسر</button></div></div></div>`).join('');
+
+  // الباقات
+  const pkgs=[
+    {n:'باقة الانطلاقة',d:'مثالية للشركات الناشئة والأفراد لتأسيس حضور رقمي قوي.',old:'1,890 ر.س',now:'1,490 ر.س',v:1490,hot:false},
+    {n:'باقة النمو التجاري',d:'الأكثر طلباً للمتاجر والشركات الراغبة في التوسع وزيادة المبيعات.',old:'2,990 ر.س',now:'2,490 ر.س',v:2490,hot:true},
+    {n:'باقة المؤسسات والتطبيقات',d:'حل متكامل يشمل الموقع والتطبيق ولوحة التحكم المخصصة.',old:'6,900 ر.س',now:'5,900 ر.س',v:5900,hot:false}
+  ];
+  if($('#kgrid'))$('#kgrid').innerHTML=pkgs.map((k,i)=>`<div class="card pk ${k.hot?'hot':''}"><div class="cb"><h3>${k.n}</h3><p>${k.d}</p><div class="pk"><div class="pr"><s>${k.old}</s><span class="price big">${k.now}</span></div></div><div class="row"><button class="btn" data-pkg="${i}">اطلب الباقة</button></div></div></div>`).join('');
+
+  // قائمة الأسعار
+  if($('#plist'))$('#plist').innerHTML='<div style="display:grid;gap:8px"><div style="display:flex;justify-content:space-between"><span>تطوير موقع إلكتروني</span><b>يبدأ من 1,490 ر.س</b></div><div style="display:flex;justify-content:space-between"><span>بناء متجر إلكتروني</span><b>يبدأ من 1,990 ر.س</b></div><div style="display:flex;justify-content:space-between"><span>وكيل ذكاء اصطناعي وأتمتة</span><b>يبدأ من 2,200 ر.س</b></div><div style="display:flex;justify-content:space-between"><span>تطبيق جوال (iOS & Android)</span><b>يبدأ من 4,500 ر.س</b></div></div>';
+
+  // نماذج العمل + مراحل العمل + المقارنة + القطاعات + الفريق
+  if($('#mgrid'))$('#mgrid').innerHTML=[
+    ['نموذج المشروع الثابت','نطاق واضح وميزانية محددة مسبقاً ومراحل تسليم متفق عليها.'],
+    ['نموذج الباقات الجاهزة','إطلاق سريع بتكلفة واضحة لاحتياجات البداية والنمو.'],
+    ['نموذج التطوير والأتمتة المستمرة','تحسين دوري، إضافة مزايا جديدة، وأتمتة العمليات التشغيلية.']
+  ].map(([t,d])=>`<div class="model"><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  if($('#wfT'))$('#wfT').textContent='مراحل العمل';
+  if($('#wfD'))$('#wfD').textContent='خطوات منظمة تضمن وضوح المتطلبات وسرعة التنفيذ.';
+  if($('#wfG'))$('#wfG').innerHTML=[['01','تحليل الاحتياج','تحديد الأهداف والمزايا والجدول الزمني.'],['02','التصميم والنماذج','بناء واجهات واضحة وسهلة الاستخدام.'],['03','البرمجة والربط','تطوير النظام وربط الخدمات والاختبار.'],['04','الإطلاق والدعم','نشر المشروع وتسليمه مع المتابعة الفنية.']].map(([n,t,d])=>`<li><span class="n">${n}</span><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+  if($('#cmpT'))$('#cmpT').textContent='لماذا تختار العمل المنظم؟';
+  if($('#cmpD'))$('#cmpD').textContent='مقارنة سريعة بين العمل الهندسي المنظم والعشوائية.';
+  if($('#cmpG'))$('#cmpG').innerHTML='<div class="r h"><div>المعيار</div><div>معنا</div><div>بدون خطة</div></div><div class="r"><div>وضوح النطاق</div><div data-l="معنا">محدد وموثق قبل البدء</div><div data-l="بدون خطة">تغييرات عشوائية وتأخير</div></div><div class="r"><div>قابلية التوسع</div><div data-l="معنا">بنية مرنة قابلة للنمو</div><div data-l="بدون خطة">إعادة بناء عند التوسع</div></div>';
+
+  if($('#secT'))$('#secT').textContent='القطاعات التي نخدمها';
+  if($('#secD'))$('#secD').textContent='حلول قابلة للتخصيص لمختلف الأنشطة التجارية والخدمية.';
+  if($('#secG'))$('#secG').innerHTML=[['التجارة الإلكترونية','متاجر متكاملة وإدارة طلبات ومخزون.'],['الخدمات والشركات','مواقع تعريفية ونماذج طلب وخدمات.'],['الأتمتة والذكاء الاصطناعي','رد آلي وربط أنظمة ورفع الكفاءة.']].map(([t,d])=>`<div class="c"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+  if($('#teamTxt'))$('#teamTxt').textContent='فريق متكامل من المطورين والمصممين ومهندسي الأتمتة يعمل بروح الفريق لتقديم حلول عملية وموثوقة تناسب مشاريعك.';
+
+  // الأعمال + التصفية + الدعاء + التقييمات + الأسئلة الشائعة + النشرة + الدعوة الختامية
+  const works=[
+    {c:'مواقع',t:'منصة خدمات رقمية للشركات',d:'واجهة حديثة لعرض الخدمات والباقات وطلب العروض بسهولة.'},
+    {c:'متاجر',t:'متجر إلكتروني متعدد الفئات',d:'تصفح سريع، تصفية واضحة، وتجربة طلب مباشرة.'},
+    {c:'ذكاء اصطناعي',t:'مساعد ذكي لخدمة العملاء',d:'إجابات فورية وتوجيه الطلبات وتقليل الضغط على الفريق.'}
+  ];
+  const cats=['الكل','مواقع','متاجر','ذكاء اصطناعي'];
+  const drawWorks=cat=>{
+    if($('#wgrid'))$('#wgrid').innerHTML=works.filter(w=>cat==='الكل'||w.c===cat).map(w=>`<div class="card wcard"><div class="cb"><span class="tag">${w.c}</span><h3>${w.t}</h3><p class="clamp">${w.d}</p></div></div>`).join('');
+  };
+  if($('#filters')){
+    $('#filters').innerHTML=cats.map((c,i)=>`<button class="${i===0?'on':''}" data-cat="${c}">${c}</button>`).join('');
+    $$('#filters button').forEach(b=>b.onclick=()=>{$$('#filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');drawWorks(b.dataset.cat);});
+  }
+  drawWorks('الكل');
+
+  const duas=['اللهم بارك لنا في أعمالنا وأوقاتنا، واجعل سعينا نافعاً وميسراً.','ربنا آتنا من لدنك رحمة وهيئ لنا من أمرنا رشداً.'];let di=0;
+  const drawDua=()=>{if($('#dua'))$('#dua').innerHTML=`<q>${duas[di]}</q><div class="row"><button class="btn" id="nextDua">دعاء آخر</button></div>`;const nd=$('#nextDua');if(nd)nd.onclick=()=>{di=(di+1)%duas.length;drawDua();};};
+  drawDua();
+
+  if($('#rvT'))$('#rvT').textContent='آراء العملاء';
+  if($('#rvS'))$('#rvS').innerHTML='<span class="stars">★★★★★</span><b>4.9</b><span>من واقع تجارب العملاء</span>';
+  if($('#rvTrack'))$('#rvTrack').innerHTML=[
+    ['تنظيم ممتاز وتسليم واضح في الموعد المحدد مع مرونة عالية في التعديلات.','عميل قطاع خدمات','تطوير موقع إلكتروني'],
+    ['النظام والواجهة سهلا الاستخدام وخدمة العملاء أصبحت أسرع بشكل ملحوظ.','عميل تجارة إلكترونية','بناء متجر إلكتروني'],
+    ['أتمتة الردود وفرت الكثير من الوقت على الفريق ورفعت سرعة الاستجابة.','عميل أعمال','وكيل ذكاء اصطناعي']
+  ].map(([q,who,pj])=>`<div class="rv"><span class="pj">${pj}</span><p>${q}</p><div class="who"><b>${who}</b><small>تجربة موثقة</small></div></div>`).join('');
+  const rvt=$('#rvTrack');
+  if(rvt){
+    document.querySelector('[data-rvp]')?.addEventListener('click',()=>rvt.scrollBy({left:320,behavior:'smooth'}));
+    document.querySelector('[data-rvn]')?.addEventListener('click',()=>rvt.scrollBy({left:-320,behavior:'smooth'}));
+  }
+
+  if($('#faq'))$('#faq').innerHTML=[
+    ['كم يستغرق تنفيذ المشروع؟','تختلف المدة حسب نطاق المشروع؛ المواقع التعريفية والباقات الجاهزة أسرع، بينما التطبيقات والأنظمة المخصصة تُجدول على مراحل.'],
+    ['هل يمكن تعديل المزايا لاحقاً؟','نعم، نبني المشاريع ببنية قابلة للتوسع وإضافة مزايا أو تكاملات جديدة في أي وقت.'],
+    ['كيف يتم التواصل وطلب الخدمة؟','يمكنك إضافة الخدمة إلى السلة، أو التواصل عبر الدعم الفني أو وكيل الذكاء الاصطناعي لتوضيح متطلباتك.']
+  ].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+  if($('#nT'))$('#nT').textContent='اشترك في التحديثات والعروض';
+  if($('#nD'))$('#nD').textContent='يصلك جديد الخدمات والباقات والنصائح التقنية.';
+  if($('#nB'))$('#nB').textContent='اشتراك';
+  $('#nB')?.addEventListener('click',()=>{
+    const inp=$('#nI');if(!inp)return;
+    if(!inp.value.includes('@')){inp.classList.add('bad');toast('يرجى إدخال بريد إلكتروني صحيح');return;}
+    inp.classList.remove('bad');$('#nB').classList.add('ok');$('#nB').textContent='تم الاشتراك';inp.value='';toast('تم تسجيل اشتراكك بنجاح');
+  });
+
+  if($('#ctaT'))$('#ctaT').textContent='جاهز لبدء مشروعك القادم؟';
+  if($('#ctaD'))$('#ctaD').textContent='شاركنا فكرتك وسنساعدك في اختيار المسار والباقة الأنسب.';
+  if($('#ctaB1'))$('#ctaB1').textContent='اطلب عرضاً مخصصاً';
+  if($('#ctaB2'))$('#ctaB2').textContent='تحدث مع المساعد';
+
+  // التذييل + الشريط السفلي + القائمة الجانبية + النافذة المنبثقة
+  if($('#fTop'))$('#fTop').innerHTML='<div class="fbrand"><b>آفاق التقنية</b></div><p class="fd">حلول برمجية وتقنية متكاملة للأعمال والمتاجر والخدمات الرقمية.</p>';
+  if($('#flinks'))$('#flinks').innerHTML='<div class="fl"><button data-go="products">المنتجات والخدمات</button><button data-go="packages">الباقات والأسعار</button><button data-go="support">الدعم الفني</button><button data-go="warranty">شروط الضمان</button></div>';
+  if($('#foot'))$('#foot').innerHTML='<p>© 2026 آفاق التقنية — جميع الحقوق محفوظة</p>';
+
+  if($('#bnav'))$('#bnav').innerHTML='<button class="on" data-go="home">الرئيسية</button><button data-go="products">المنتجات</button><button data-go="packages">الباقات</button><button data-go="chat">المساعد</button><button id="cartBtn">السلة<span id="cnt"></span></button>';
+  updCnt();
+
+  const drawer=$('#drawer'),scrim=$('#scrim'),burger=$('#burger'),sheet=$('#sheet'),panel=$('#panel');
+  if(drawer)drawer.innerHTML='<button data-go="home">الرئيسية</button><button data-go="products">المنتجات والخدمات</button><button data-go="packages">الباقات والأسعار</button><button data-go="portfolio">أعمالنا</button><button data-go="faqs">الأسئلة الشائعة</button><button data-go="support">الدعم الفني</button>';
+  const closeDrawer=()=>{drawer?.classList.remove('open');scrim?.classList.remove('on');burger?.classList.remove('open');burger?.setAttribute('aria-expanded','false');};
+  burger?.addEventListener('click',()=>{const op=drawer?.classList.toggle('open');scrim?.classList.toggle('on',!!op);burger.classList.toggle('open',!!op);burger.setAttribute('aria-expanded',String(!!op));});
+  scrim?.addEventListener('click',closeDrawer);
+  $('#sheet')?.addEventListener('click',e=>{if(e.target===sheet)sheet.classList.remove('on');});
+
+  const openSheet=(title,bodyHtml)=>{
+    if(!sheet||!panel)return;
+    panel.innerHTML=`<div class="ph"><h3>${title}</h3><button id="shClose" aria-label="إغلاق">✕</button></div><div>${bodyHtml}</div>`;
+    sheet.classList.add('on');
+    $('#shClose')?.addEventListener('click',()=>sheet.classList.remove('on'));
+  };
+
+  const openChat=(preset='')=>{
+    openSheet('وكيل الذكاء الاصطناعي',`<div id="msgs"><div class="m b">أهلاً بك في آفاق التقنية. كيف يمكنني مساعدتك اليوم؟</div></div><div class="chips"><button data-q="أريد معرفة أسعار المواقع والمتاجر">الأسعار</button><button data-q="أحتاج مساعدة في اختيار الباقة المناسبة">اختيار الباقة</button><button data-q="لدي استفسار فني">الدعم الفني</button></div><form id="chatF" style="display:flex;gap:8px"><input id="chatIn" placeholder="اكتب سؤالك هنا..." style="margin:0;flex:1"><button class="btn" type="submit">إرسال</button></form>`);
+    const msgs=$('#msgs'),form=$('#chatF'),inp=$('#chatIn');
+    const reply=txt=>{
+      if(!txt.trim()||!msgs)return;
+      msgs.innerHTML+=`<div class="m u">${txt}</div>`;
+      const ans=txt.includes('سعر')||txt.includes('أسعار')?'تبدأ المواقع من 1,490 ر.س والمتاجر من 1,990 ر.س ووكلاء الذكاء الاصطناعي من 2,200 ر.س والتطبيقات من 4,500 ر.س.':'يسعدنا خدمتك! يمكنك إضافتها للسلة أو توضيح تفاصيل مشروعك وسنرشح لك الأنسب.';
+      msgs.innerHTML+=`<div class="m b">${ans}</div>`;
+      msgs.scrollTop=msgs.scrollHeight;
+    };
+    $$('#sheet .chips button').forEach(b=>b.onclick=()=>reply(b.dataset.q));
+    form?.addEventListener('submit',e=>{e.preventDefault();if(!inp)return;reply(inp.value);inp.value='';});
+    if(preset)reply(preset);
+  };
+
+  const openCart=()=>{
+    if(!cart.length)return openSheet('سلة الطلبات','<p>السلة فارغة حالياً. أضف منتجاً أو باقة للبدء.</p>');
+    const rows=cart.map((it,idx)=>`<div class="crow"><div><b>${it.title}</b><div class="price">${it.price.toLocaleString()} ر.س</div></div><div class="qty"><button data-m="${idx}">-</button><span>${it.q}</span><button data-p="${idx}">+</button></div></div>`).join('');
+    const total=cart.reduce((s,x)=>s+x.price*x.q,0);
+    openSheet('سلة الطلبات',`${rows}<p style="margin-top:12px"><b>الإجمالي: ${total.toLocaleString()} ر.س</b></p><button class="btn" id="sendOrd" style="width:100%;margin-top:8px">تأكيد الطلب</button>`);
+    $$('#sheet [data-p]').forEach(b=>b.onclick=()=>{cart[+b.dataset.p].q++;updCnt();openCart();});
+    $$('#sheet [data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;cart[i].q--;if(cart[i].q<=0)cart.splice(i,1);updCnt();openCart();});
+    $('#sendOrd')?.addEventListener('click',()=>{cart.length=0;updCnt();sheet.classList.remove('on');toast('تم استلام طلبك بنجاح');});
+  };
+
+  document.addEventListener('click',e=>{
+    const go=e.target.closest('[data-go]');
+    if(go){
+      closeDrawer();
+      const target=go.dataset.go;
+      $$('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.go===target));
+      if(target==='chat')return openChat();
+      if(target==='support')return openSheet('الدعم الفني','<p>للاستفسارات الفنية وما بعد التسليم، اكتب تفاصيل طلبك أو تواصل مع المساعد الذكي.</p><button class="btn" id="goCh">افتح المساعد</button>'),$('#goCh')?.addEventListener('click',()=>openChat('لدي استفسار فني'));
+      if(target==='warranty')return openSheet('شروط الضمان','<p>يشمل الضمان معالجة الأعطال البرمجية ضمن نطاق التسليم المتفق عليه خلال فترة الضمان المحددة.</p>');
+      if(target==='home')return window.scrollTo({top:0,behavior:'smooth'});
+      document.getElementById(target)?.scrollIntoView({behavior:'smooth'});
+    }
+    const add=e.target.closest('[data-add]');
+    if(add){const it=prods[+add.dataset.add];if(it)addCart(it.n,it.v);}
+    const pkg=e.target.closest('[data-pkg]');
+    if(pkg){const k=pkgs[+pkg.dataset.pkg];if(k)addCart(k.n,k.v);}
+    const askp=e.target.closest('[data-askp]');
+    if(askp){const it=prods[+askp.dataset.askp];if(it)openChat('أستفسر عن: '+it.n);}
+    if(e.target.closest('[data-ask="custom"]'))openChat('أريد طلب عرض سعر مخصص لمشروعي');
+    if(e.target.closest('#cartBtn'))openCart();
+  });
+})();
 </script>
 </body>
 </html>
