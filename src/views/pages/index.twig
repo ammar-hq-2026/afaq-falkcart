@@ -1,2 +1,215 @@
 {% extends 'layouts/master.twig' %}
-{% block content %}<h1>آفاق التقنية</h1>{% endblock %}
+
+{% block title %}آفاق التقنية | FalkCart{% endblock %}
+
+{% block content %}
+<header>
+  <div class="hbar">
+    <div class="logo"><span>آفاق التقنية | FalkCart</span></div>
+    <button class="btn alt" style="min-height:36px;padding:6px 14px" data-go="cart">السلة <span id="cnt">0</span></button>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap">
+      <h1>حلول برمجية وتقنية متكاملة للأعمال</h1>
+      <p>نطوّر مواقع الويب، تطبيقات الجوال، المتاجر الإلكترونية، ووكلاء الذكاء الاصطناعي بمعايير هندسية عالية.</p>
+      <div class="badges" id="badges"></div>
+      <div class="row">
+        <button class="btn" data-go="products">تصفح المنتجات</button>
+        <button class="btn ghost" data-go="packages">الباقات والأسعار</button>
+        <button class="btn alt" data-go="support">الدعم الفني</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="products">
+    <div class="wrap">
+      <h2 class="sec-h">المنتجات والخدمات</h2>
+      <p class="sec-p">أسعار واضحة تبدأ من الحد الأدنى، وتتحدد النهائية بحسب نطاق المشروع.</p>
+      <div class="grid" id="pgrid"></div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2 class="sec-h">الباقات والأسعار</h2>
+      <p class="sec-p">باقات جاهزة بأسعار الإطلاق الخاصة. الأسعار بالريال السعودي.</p>
+      <div class="grid" id="kgrid"></div>
+    </div>
+  </section>
+
+  <section id="models">
+    <div class="wrap">
+      <h2 class="sec-h">كيف نعمل</h2>
+      <p class="sec-p">ثلاثة نماذج تشغيلية تضمن الجودة والوضوح من الطلب حتى التسليم.</p>
+      <div class="steps" id="mgrid"></div>
+    </div>
+  </section>
+
+  <section id="faqs">
+    <div class="wrap">
+      <h2 class="sec-h">الأسئلة الشائعة</h2>
+      <div id="faq"></div>
+    </div>
+  </section>
+</main>
+
+<footer id="support">
+  <div class="wrap">
+    <p>© 2026 آفاق التقنية | FalkCart — جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+<nav class="bottom">
+  <button class="on" data-go="home"><span>الرئيسية</span></button>
+  <button data-go="products"><span>المنتجات</span></button>
+  <button data-go="packages"><span>الباقات</span></button>
+  <button data-go="support"><span>الدعم</span></button>
+</nav>
+
+<div id="sheet"><div class="panel" id="panel"></div></div>
+<div id="toast"></div>
+
+<script>
+const mkImg = (c1, c2, txt) => 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">' +
+  '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+  '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+  '<rect width="800" height="500" fill="url(#g)"/>' +
+  '<text x="400" y="262" fill="#ffffff" font-family="Tahoma,sans-serif" font-size="34" font-weight="bold" text-anchor="middle">' + txt + '</text></svg>'
+);
+
+const IMGS = {
+  biz: mkImg('#0b2239', '#0e9aa7', 'مواقع إلكترونية'),
+  shop: mkImg('#0e3b52', '#17b890', 'متاجر إلكترونية'),
+  app: mkImg('#0b2239', '#635bff', 'تطبيقات الجوال'),
+  ai: mkImg('#11100E', '#ff8a3d', 'الذكاء الاصطناعي')
+};
+
+const DATA = {
+  badges: ['تسليم سريع وموثق', 'دعم فني متواصل', 'كود نظيف وقابل للتوسع', 'تجربة مستخدم متجاوبة'],
+  products: [
+    { id: 'p1', title: 'تطوير موقع إلكتروني احترافي', tag: 'مواقع الويب', price: 1490, img: 'biz', desc: 'تصميم متجاوب وسريع مع تحسين محركات البحث ولوحة إدارة سهلة.' },
+    { id: 'p2', title: 'بناء متجر إلكتروني متكامل', tag: 'التجارة الإلكترونية', price: 1990, img: 'shop', desc: 'متجر جاهز للبيع مع ربط بوابات الدفع الإلكتروني وشركات الشحن.' },
+    { id: 'p3', title: 'تطوير تطبيق جوال (iOS & Android)', tag: 'تطبيقات الجوال', price: 4500, img: 'app', desc: 'تطبيق حديث بواجهة سلسة وإشعارات فورية ولوحة تحكم مركزية.' },
+    { id: 'p4', title: 'وكيل ذكاء اصطناعي وأتمتة', tag: 'الذكاء الاصطناعي', price: 2200, img: 'ai', desc: 'مساعد ذكي للرد على العملاء وأتمتة المهام وربطه مع واتساب والموقع.' }
+  ],
+  packages: [
+    { id: 'k1', title: 'باقة الانطلاقة', price: 1490, desc: 'مثالية للشركات الناشئة والأفراد لتأسيس حضور رقمي قوي.' },
+    { id: 'k2', title: 'باقة النمو التجاري', price: 2490, desc: 'الأكثر طلباً للمتاجر والشركات الراغبة في التوسع وزيادة المبيعات.' },
+    { id: 'k3', title: 'باقة المؤسسات والتطبيقات', price: 5900, desc: 'حل متكامل يشمل الموقع والتطبيق ولوحة التحكم المخصصة.' }
+  ],
+  models: [
+    { title: '1. نموذج المشروع المحدد', items: ['تحديد المتطلبات والنطاق بدقة', 'سعر ثابت وجدول تسليم واضح', 'مراجعة مرحلية قبل الإطلاق'] },
+    { title: '2. نموذج التطوير المرن', items: ['تقسيم العمل إلى دفعات أسبوعية', 'مرونة في تعديل الأولويات', 'معاينة حية مستمرة للتقدم'] },
+    { title: '3. نموذج الشراكة والدعم', items: ['تطوير مستمر وإضافة مزايا', 'مراقبة الأداء والأمان 24/7', 'تحديثات دورية للأنظمة'] }
+  ],
+  faqs: [
+    ['كم تستغرق مدة تنفيذ الموقع أو المتجر؟', 'تتراوح مدة التنفيذ بين 3 إلى 10 أيام عمل للمواقع والمتاجر القياسية.'],
+    ['هل يشمل السعر الدعم الفني بعد التسليم؟', 'نعم، جميع المشاريع والباقات تشمل فترة ضمان ودعم فني مجاني بعد التسليم.'],
+    ['هل أستلم كامل الملفات والكود المصدري؟', 'بالتأكيد، عند اكتمال المشروع يتم تسليمك كامل الصلاحيات والملفات.']
+  ]
+};
+
+let cart = [];
+const $ = s => document.querySelector(s);
+const toast = m => {
+  const t = $('#toast');
+  t.textContent = m;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('on'), 2400);
+};
+const badge = () => {
+  const c = $('#cnt');
+  const q = cart.reduce((a, b) => a + b.qty, 0);
+  if (c) {
+    c.textContent = q;
+    c.style.display = q ? 'inline-flex' : 'none';
+  }
+};
+const addCart = it => {
+  const f = cart.find(x => x.id === it.id);
+  if (f) f.qty++;
+  else cart.push({ id: it.id, title: it.title, price: it.price, qty: 1 });
+  badge();
+  toast('تمت إضافة "' + it.title + '" للسلة');
+};
+const openSheet = (title, html) => {
+  const p = $('#panel');
+  p.innerHTML = '<div class="ph"><h3>' + title + '</h3><button id="xSh">✕</button></div>' + html;
+  $('#sheet').classList.add('on');
+  $('#xSh').onclick = () => $('#sheet').classList.remove('on');
+};
+const openCart = () => {
+  if (!cart.length) return openSheet('سلة الطلبات', '<p style="color:var(--mute);padding:14px 0">السلة فارغة حالياً.</p>');
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const rows = cart.map((i, idx) =>
+    '<div class="crow"><div><b>' + i.title + '</b><div class="price">' + i.price.toLocaleString() + ' ر.س × ' + i.qty + '</div></div>' +
+    '<div class="qty"><button data-dec="' + idx + '">-</button><span>' + i.qty + '</span><button data-inc="' + idx + '">+</button></div></div>'
+  ).join('');
+  openSheet('سلة الطلبات', rows +
+    '<div style="margin:12px 0"><b>الإجمالي: ' + total.toLocaleString() + ' ر.س</b></div>' +
+    '<input id="oN" placeholder="الاسم الكامل"><input id="oP" placeholder="رقم الجوال / واتساب">' +
+    '<button class="btn" style="width:100%;justify-content:center" id="sendOrd">إرسال الطلب</button>'
+  );
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  $('#badges').innerHTML = DATA.badges.map(b => '<span class="badge">' + b + '</span>').join('');
+  $('#pgrid').innerHTML = DATA.products.map(p =>
+    '<article class="card"><img src="' + IMGS[p.img] + '" alt="' + p.title + '"><div class="cb">' +
+    '<span class="tag">' + p.tag + '</span><h3>' + p.title + '</h3><p style="color:var(--mute);font-size:.9rem">' + p.desc + '</p>' +
+    '<div class="price">يبدأ من ' + p.price.toLocaleString() + ' ر.س</div>' +
+    '<div class="row"><button class="btn" data-add="' + p.id + '">أضف للسلة</button></div></div></article>'
+  ).join('');
+  $('#kgrid').innerHTML = DATA.packages.map(k =>
+    '<article class="card"><div class="cb"><h3>' + k.title + '</h3><p style="color:var(--mute);font-size:.9rem">' + k.desc + '</p>' +
+    '<div class="price">' + k.price.toLocaleString() + ' ر.س</div>' +
+    '<div class="row"><button class="btn" data-add="' + k.id + '">اطلب الباقة</button></div></div></article>'
+  ).join('');
+  $('#mgrid').innerHTML = DATA.models.map(m =>
+    '<div class="model"><h3>' + m.title + '</h3><ol>' + m.items.map(i => '<li>' + i + '</li>').join('') + '</ol></div>'
+  ).join('');
+  $('#faq').innerHTML = DATA.faqs.map(f =>
+    '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>'
+  ).join('');
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]');
+    if (a) {
+      const x = DATA.products.concat(DATA.packages).find(i => i.id === a.dataset.add);
+      if (x) addCart(x);
+      return;
+    }
+    const g = e.target.closest('[data-go]');
+    if (g) {
+      const v = g.dataset.go;
+      if (v === 'cart') return openCart();
+      document.getElementById(v)?.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    if (e.target.dataset.inc !== undefined) {
+      cart[+e.target.dataset.inc].qty++;
+      badge();
+      openCart();
+    }
+    if (e.target.dataset.dec !== undefined) {
+      const i = +e.target.dataset.dec;
+      if (--cart[i].qty <= 0) cart.splice(i, 1);
+      badge();
+      openCart();
+    }
+    if (e.target.id === 'sendOrd') {
+      if (!$('#oN').value.trim() || !$('#oP').value.trim()) return toast('أدخل الاسم ورقم التواصل');
+      cart = [];
+      badge();
+      $('#sheet').classList.remove('on');
+      toast('تم إرسال طلبك بنجاح');
+    }
+  });
+});
+</script>
+{% endblock %}
